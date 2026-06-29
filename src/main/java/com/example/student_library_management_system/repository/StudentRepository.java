@@ -10,6 +10,7 @@ import java.util.List;
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Integer> {
 
+
     //writing custom user defined queries
 
     @Query(nativeQuery = true, value = "select * from student where email = :inputEmail")
