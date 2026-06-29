@@ -5,6 +5,7 @@ import com.example.student_library_management_system.model.Student;
 import com.example.student_library_management_system.requestdto.StudentRequestDto;
 import com.example.student_library_management_system.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -50,6 +51,36 @@ public class StudentController {
         }
     }
 
+    @GetMapping("/findByPage")
+    public ResponseEntity<?> findStudentsByPage(@RequestParam int pageNo, @RequestParam int pageSize){
+        try{
+            Page<Student> studentList = studentService.findStudentsByPage(pageNo, pageSize);
+            return ResponseEntity.status(HttpStatus.OK).body(studentList);
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
+        }
+    }
+
+    @GetMapping("/sort")
+    public ResponseEntity<?> sortStudentsByField(@RequestParam String sortBy, @RequestParam String orderBy){
+        try{
+            List<Student> studentList = studentService.sortStudentsByField(sortBy, orderBy);
+            return ResponseEntity.status(HttpStatus.OK).body(studentList);
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
+        }
+    }
+
+    @GetMapping("/findByPageAndSort")
+    public ResponseEntity<?> findStudentsByFieldAndSort(@RequestParam int pageNo, @RequestParam int pageSize, @RequestParam String sortBy, @RequestParam String orderBy){
+        try{
+            Page<Student> studentList = studentService.findStudentsByPageAndSort(pageNo, pageSize,sortBy, orderBy);
+            return ResponseEntity.status(HttpStatus.OK).body(studentList);
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
+        }
+    }
+
     @DeleteMapping("/deleteById/{id}")
     public ResponseEntity<?> deleteStudentById(@PathVariable int id){
         try{
@@ -65,6 +96,26 @@ public class StudentController {
         try{
             String response = studentService.updateStudent(id, studentRequestDto);
             return ResponseEntity.status(HttpStatus.OK).body(response);
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
+        }
+    }
+
+    @GetMapping("/findByEmail")
+    public ResponseEntity<?> findStudentByEmail(@RequestParam String email){
+        try{
+            Student student = studentService.getStudentByEmail(email);
+            return ResponseEntity.status(HttpStatus.OK).body(student);
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
+        }
+    }
+
+    @GetMapping("/findByDept")
+    public ResponseEntity<?> findAllStudents(@RequestParam String dept){
+        try{
+            List<Student> studentList = studentService.getStudentByDept(dept);
+            return ResponseEntity.status(HttpStatus.OK).body(studentList);
         } catch (Exception e){
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()+"---"+e.getClass());
         }
